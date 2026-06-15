@@ -1,0 +1,147 @@
+.spelling-game {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.sm-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.sm-stat {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.04);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+}
+
+.sm-content {
+  text-align: center;
+}
+
+.sm-title {
+  font-size: var(--font-size-xl);
+  margin-bottom: 8px;
+}
+
+.sm-subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+/* Card grid */
+.sm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.sm-card {
+  aspect-ratio: 1;
+  cursor: pointer;
+  perspective: 600px;
+  transition: transform var(--transition-fast);
+}
+
+.sm-card:hover {
+  transform: scale(1.05);
+}
+
+.sm-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.sm-card-flipped .sm-card-inner {
+  transform: rotateY(180deg);
+}
+
+.sm-card-front,
+.sm-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.sm-card-front {
+  background: var(--gradient-primary);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.sm-card-back-icon {
+  font-size: 32px;
+  opacity: 0.8;
+}
+
+.sm-card-back {
+  background: white;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  transform: rotateY(180deg);
+}
+
+.sm-card-emoji {
+  font-size: 40px;
+}
+
+.sm-card-word {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Matched state */
+.sm-card-matched .sm-card-back {
+  border-color: var(--accent-teal);
+  background: rgba(78, 205, 196, 0.08);
+  box-shadow: var(--shadow-glow-teal);
+}
+
+.sm-card-matched {
+  cursor: default;
+  animation: popIn 0.3s ease;
+}
+
+.sm-card-matched:hover {
+  transform: none;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .sm-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .sm-card-emoji {
+    font-size: 28px;
+  }
+
+  .sm-card-word {
+    font-size: var(--font-size-sm);
+  }
+
+  .sm-stats {
+    gap: 8px;
+  }
+
+  .sm-stat {
+    font-size: var(--font-size-xs);
+    padding: 6px 10px;
+  }
+}

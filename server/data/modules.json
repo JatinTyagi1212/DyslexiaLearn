@@ -1,0 +1,223 @@
+[
+  {
+    "id": "mod-c1-reading-1",
+    "class": 1,
+    "subject": "Reading",
+    "title": "Fun with Letters",
+    "type": "game",
+    "description": "Learn the alphabet through interactive letter matching games. Drag and drop letters to build simple words!",
+    "content": {
+      "instructions": "Match each uppercase letter with its lowercase pair. Tap a letter to hear its sound, then drag it to the matching spot. Complete all 26 letters to earn your stars!",
+      "difficulty": "easy"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c1-reading-2",
+    "class": 1,
+    "subject": "Reading",
+    "title": "Animal Sounds",
+    "type": "video",
+    "description": "Watch fun animated videos of animals and learn the sounds they make. Connect animal names to their sounds!",
+    "content": {
+      "instructions": "Watch the video carefully and repeat each animal sound. After the video, you will play a matching game to connect animals with their sounds.",
+      "difficulty": "easy"
+    },
+    "videoUrl": "https://www.youtube.com/embed/PHMUqszMmvo"
+  },
+  {
+    "id": "mod-c1-reading-3",
+    "class": 1,
+    "subject": "Reading",
+    "title": "My First Words",
+    "type": "lesson",
+    "description": "Learn to read and write your very first words! Start with simple 3-letter words like cat, dog, and sun.",
+    "content": {
+      "instructions": "Look at each picture and sound out the word. Use the letter tiles below to spell the word. Tap the speaker icon to hear the word spoken aloud.",
+      "difficulty": "easy"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c1-math-1",
+    "class": 1,
+    "subject": "Math",
+    "title": "Counting Fun",
+    "type": "game",
+    "description": "Count colorful objects and learn numbers 1 to 20. Tap to count and see numbers come alive!",
+    "content": {
+      "instructions": "Count the objects on screen and tap the correct number. Use your fingers to help you count! Earn stars for each correct answer.",
+      "difficulty": "easy"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c2-science-1",
+    "class": 2,
+    "subject": "Science",
+    "title": "Plants Around Us",
+    "type": "video",
+    "description": "Explore the wonderful world of plants! Learn about roots, stems, leaves, and flowers through beautiful animations.",
+    "content": {
+      "instructions": "Watch this exciting video about plants. Pay attention to the different parts of a plant. After watching, answer the fun quiz questions!",
+      "difficulty": "easy"
+    },
+    "videoUrl": "https://www.youtube.com/embed/1hZU_KwHnCQ"
+  },
+  {
+    "id": "mod-c2-science-2",
+    "class": 2,
+    "subject": "Science",
+    "title": "Water Cycle",
+    "type": "game",
+    "description": "Follow a water droplet on its journey! Learn how water moves from oceans to clouds and back as rain.",
+    "content": {
+      "instructions": "Help the water droplet complete its journey. Drag it through evaporation, condensation, and precipitation. Put the stages in the correct order!",
+      "difficulty": "medium"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c2-reading-1",
+    "class": 2,
+    "subject": "Reading",
+    "title": "Rhyming Words",
+    "type": "game",
+    "description": "Discover the magic of rhyming! Match words that sound alike and create fun rhyming pairs.",
+    "content": {
+      "instructions": "Listen to each word and find its rhyming partner. Drag matching rhyming words together. Create as many pairs as you can in 2 minutes!",
+      "difficulty": "easy"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c3-math-1",
+    "class": 3,
+    "subject": "Math",
+    "title": "Times Tables Fun",
+    "type": "game",
+    "description": "Master multiplication tables from 2 to 10 with exciting timed challenges and rewards!",
+    "content": {
+      "instructions": "Choose a times table to practice. Answer multiplication questions as fast as you can. Beat your own record and unlock special badges!",
+      "difficulty": "medium"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c3-math-2",
+    "class": 3,
+    "subject": "Math",
+    "title": "Shapes & Patterns",
+    "type": "video",
+    "description": "Identify 2D and 3D shapes in the world around you. Learn to spot and continue patterns.",
+    "content": {
+      "instructions": "Watch the video about shapes and patterns. Notice how shapes appear in everyday objects. After watching, complete the pattern challenges!",
+      "difficulty": "medium"
+    },
+    "videoUrl": "https://www.youtube.com/embed/pnKCwgfEn_M"
+  },
+  {
+    "id": "mod-c3-science-1",
+    "class": 3,
+    "subject": "Science",
+    "title": "Our Solar System",
+    "type": "video",
+    "description": "Blast off into space! Learn about the Sun, planets, and moons in our amazing solar system.",
+    "content": {
+      "instructions": "Watch Dr. Binocs explain our solar system. Remember the order of planets! After the video, arrange the planets in the correct order.",
+      "difficulty": "medium"
+    },
+    "videoUrl": "https://www.youtube.com/embed/PHMUqszMmvo"
+  },
+  {
+    "id": "mod-c4-reading-1",
+    "class": 4,
+    "subject": "Reading",
+    "title": "Story Time Adventures",
+    "type": "video",
+    "description": "Listen to captivating stories from Indian folklore and answer comprehension questions to test your understanding.",
+    "content": {
+      "instructions": "Watch and listen to the story carefully. Pay attention to the characters, setting, and events. Answer the questions at the end to earn points!",
+      "difficulty": "medium"
+    },
+    "videoUrl": "https://www.youtube.com/embed/1hZU_KwHnCQ"
+  },
+  {
+    "id": "mod-c4-reading-2",
+    "class": 4,
+    "subject": "Reading",
+    "title": "Spelling Bee",
+    "type": "game",
+    "description": "Challenge yourself with increasingly difficult words! Listen, spell, and become a spelling champion.",
+    "content": {
+      "instructions": "Listen to each word spoken aloud. Type the correct spelling using the on-screen keyboard. You get 3 attempts per word. Score bonus points for getting it right on the first try!",
+      "difficulty": "hard"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c4-math-1",
+    "class": 4,
+    "subject": "Math",
+    "title": "Fraction Adventures",
+    "type": "game",
+    "description": "Learn fractions through pizza slicing, chocolate sharing, and other delicious activities!",
+    "content": {
+      "instructions": "Cut the food items into equal parts as shown. Compare fractions by choosing which plate has more. Convert between fractions and complete the challenges!",
+      "difficulty": "medium"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c5-science-1",
+    "class": 5,
+    "subject": "Science",
+    "title": "Force & Energy",
+    "type": "video",
+    "description": "Understand the forces that shape our world! Learn about gravity, friction, and different forms of energy with Dr. Binocs.",
+    "content": {
+      "instructions": "Watch Dr. Binocs explain force and energy concepts. Take notes on the different types of forces. Complete the interactive experiments after the video!",
+      "difficulty": "hard"
+    },
+    "videoUrl": "https://www.youtube.com/embed/PHMUqszMmvo"
+  },
+  {
+    "id": "mod-c5-science-2",
+    "class": 5,
+    "subject": "Science",
+    "title": "Human Body",
+    "type": "game",
+    "description": "Explore the human body from head to toe! Learn about organs, bones, and body systems through interactive puzzles.",
+    "content": {
+      "instructions": "Drag and drop organs to their correct positions in the body. Label the bones of the skeleton. Complete all body systems to unlock the 3D explorer!",
+      "difficulty": "hard"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c5-math-1",
+    "class": 5,
+    "subject": "Math",
+    "title": "Geometry Explorer",
+    "type": "lesson",
+    "description": "Calculate area, perimeter, and volume of different shapes. Apply geometry to real-world problems!",
+    "content": {
+      "instructions": "Read through each concept with animated examples. Use the formula cards to help solve problems. Complete the practice exercises at the end of each section.",
+      "difficulty": "hard"
+    },
+    "videoUrl": null
+  },
+  {
+    "id": "mod-c5-reading-1",
+    "class": 5,
+    "subject": "Reading",
+    "title": "Comprehension Challenge",
+    "type": "lesson",
+    "description": "Read passages from famous Indian stories and answer in-depth comprehension questions to sharpen your reading skills.",
+    "content": {
+      "instructions": "Read each passage carefully. Highlight key words and phrases. Answer the multiple-choice and short-answer questions. Review your answers with the detailed explanations provided.",
+      "difficulty": "hard"
+    },
+    "videoUrl": null
+  }
+]

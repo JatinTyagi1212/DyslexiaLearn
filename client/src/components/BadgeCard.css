@@ -1,0 +1,83 @@
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  min-width: 100px;
+  text-align: center;
+  transition: all var(--transition-base);
+  cursor: default;
+}
+
+.badge-card:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.badge-icon-wrapper {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.badge-earned .badge-icon-wrapper {
+  animation: float 3s ease-in-out infinite;
+}
+
+.badge-earned .badge-icon-wrapper:hover {
+  box-shadow: var(--shadow-lg);
+  transform: scale(1.1);
+}
+
+.badge-icon {
+  font-size: 32px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+  z-index: 2;
+  position: relative;
+}
+
+.badge-shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: shimmer 2.5s infinite;
+  z-index: 1;
+}
+
+.badge-title {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+  max-width: 90px;
+  line-height: 1.3;
+}
+
+.badge-locked {
+  opacity: 0.5;
+  filter: grayscale(0.5);
+}
+
+.badge-locked .badge-icon-wrapper {
+  animation: none;
+}
+
+.badge-locked:hover {
+  transform: none;
+}

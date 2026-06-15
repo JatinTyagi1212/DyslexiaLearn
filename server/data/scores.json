@@ -1,0 +1,164 @@
+[
+  {
+    "id": "score-001",
+    "userId": "student1",
+    "gameId": "mod-c1-reading-1",
+    "gameTitle": "Fun with Letters",
+    "points": 50,
+    "accuracy": 80,
+    "completedAt": "2026-05-10T10:30:00.000Z"
+  },
+  {
+    "id": "score-002",
+    "userId": "student1",
+    "gameId": "mod-c1-reading-3",
+    "gameTitle": "My First Words",
+    "points": 40,
+    "accuracy": 70,
+    "completedAt": "2026-05-12T14:15:00.000Z"
+  },
+  {
+    "id": "score-003",
+    "userId": "student1",
+    "gameId": "mod-c1-math-1",
+    "gameTitle": "Counting Fun",
+    "points": 60,
+    "accuracy": 90,
+    "completedAt": "2026-05-15T09:00:00.000Z"
+  },
+  {
+    "id": "score-004",
+    "userId": "student2",
+    "gameId": "mod-c2-science-2",
+    "gameTitle": "Water Cycle",
+    "points": 80,
+    "accuracy": 85,
+    "completedAt": "2026-05-14T11:00:00.000Z"
+  },
+  {
+    "id": "score-005",
+    "userId": "student2",
+    "gameId": "mod-c2-reading-1",
+    "gameTitle": "Rhyming Words",
+    "points": 100,
+    "accuracy": 95,
+    "completedAt": "2026-05-18T13:30:00.000Z"
+  },
+  {
+    "id": "score-006",
+    "userId": "student2",
+    "gameId": "mod-c2-science-1",
+    "gameTitle": "Plants Around Us",
+    "points": 100,
+    "accuracy": 92,
+    "completedAt": "2026-05-20T10:45:00.000Z"
+  },
+  {
+    "id": "score-007",
+    "userId": "student3",
+    "gameId": "mod-c3-math-1",
+    "gameTitle": "Times Tables Fun",
+    "points": 120,
+    "accuracy": 88,
+    "completedAt": "2026-05-22T15:00:00.000Z"
+  },
+  {
+    "id": "score-008",
+    "userId": "student3",
+    "gameId": "mod-c3-science-1",
+    "gameTitle": "Our Solar System",
+    "points": 150,
+    "accuracy": 92,
+    "completedAt": "2026-05-25T09:30:00.000Z"
+  },
+  {
+    "id": "score-009",
+    "userId": "student3",
+    "gameId": "mod-c3-math-2",
+    "gameTitle": "Shapes & Patterns",
+    "points": 150,
+    "accuracy": 94,
+    "completedAt": "2026-05-28T14:00:00.000Z"
+  },
+  {
+    "id": "score-010",
+    "userId": "student4",
+    "gameId": "mod-c3-math-1",
+    "gameTitle": "Times Tables Fun",
+    "points": 130,
+    "accuracy": 82,
+    "completedAt": "2026-05-20T10:00:00.000Z"
+  },
+  {
+    "id": "score-011",
+    "userId": "student4",
+    "gameId": "mod-c3-science-1",
+    "gameTitle": "Our Solar System",
+    "points": 120,
+    "accuracy": 78,
+    "completedAt": "2026-05-26T11:30:00.000Z"
+  },
+  {
+    "id": "score-012",
+    "userId": "student4",
+    "gameId": "mod-c3-math-2",
+    "gameTitle": "Shapes & Patterns",
+    "points": 100,
+    "accuracy": 75,
+    "completedAt": "2026-06-01T09:15:00.000Z"
+  },
+  {
+    "id": "score-013",
+    "userId": "student5",
+    "gameId": "mod-c4-reading-2",
+    "gameTitle": "Spelling Bee",
+    "points": 180,
+    "accuracy": 90,
+    "completedAt": "2026-05-28T16:00:00.000Z"
+  },
+  {
+    "id": "score-014",
+    "userId": "student5",
+    "gameId": "mod-c4-math-1",
+    "gameTitle": "Fraction Adventures",
+    "points": 160,
+    "accuracy": 87,
+    "completedAt": "2026-06-02T10:30:00.000Z"
+  },
+  {
+    "id": "score-015",
+    "userId": "student5",
+    "gameId": "mod-c4-reading-1",
+    "gameTitle": "Story Time Adventures",
+    "points": 170,
+    "accuracy": 93,
+    "completedAt": "2026-06-04T14:00:00.000Z"
+  },
+  {
+    "id": "score-016",
+    "userId": "student6",
+    "gameId": "mod-c5-science-1",
+    "gameTitle": "Force & Energy",
+    "points": 200,
+    "accuracy": 96,
+    "completedAt": "2026-05-30T09:00:00.000Z"
+  },
+  {
+    "id": "score-017",
+    "userId": "student6",
+    "gameId": "mod-c5-science-2",
+    "gameTitle": "Human Body",
+    "points": 220,
+    "accuracy": 98,
+    "completedAt": "2026-06-03T11:00:00.000Z"
+  },
+  {
+    "id": "score-018",
+    "userId": "student6",
+    "gameId": "mod-c5-math-1",
+    "gameTitle": "Geometry Explorer",
+    "points": 260,
+    "accuracy": 97,
+    "completedAt": "2026-06-05T15:30:00.000Z"
+  }
+]

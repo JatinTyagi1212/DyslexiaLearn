@@ -1,0 +1,41 @@
+[
+  {
+    "id": "lc-001",
+    "title": "Fun with Phonics",
+    "teacherId": "teacher1",
+    "teacherName": "Ms. Priya Sharma",
+    "scheduledAt": "2026-06-06T14:37:00.000Z",
+    "status": "live",
+    "studentIds": [
+      "student1",
+      "student2",
+      "student3"
+    ]
+  },
+  {
+    "id": "lc-002",
+    "title": "Reading Together",
+    "teacherId": "teacher1",
+    "teacherName": "Ms. Priya Sharma",
+    "scheduledAt": "2026-06-05T10:00:00.000Z",
+    "status": "ended",
+    "studentIds": [
+      "student1",
+      "student2",
+      "student3",
+      "student6"
+    ]
+  },
+  {
+    "id": "lc-003",
+    "title": "Math Magic",
+    "teacherId": "teacher2",
+    "teacherName": "Mr. Rahul Verma",
+    "scheduledAt": "2026-06-06T17:37:00.000Z",
+    "status": "scheduled",
+    "studentIds": [
+      "student4",
+      "student5"
+    ]
+  }
+]

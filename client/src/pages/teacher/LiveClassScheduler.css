@@ -1,0 +1,319 @@
+.scheduler-page {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.scheduler-page h2 {
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.scheduler-grid {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 1.5rem;
+}
+
+/* Create Form */
+.create-class-card {
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  height: fit-content;
+}
+
+.create-class-header {
+  background: var(--gradient-primary);
+  color: white;
+  padding: 1.2rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.create-class-form {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.8rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  color: var(--text-primary);
+  background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--accent-teal);
+}
+
+.form-group input[type="datetime-local"] {
+  cursor: pointer;
+}
+
+/* Student Checkboxes */
+.student-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  border: 2px solid #f0f0f0;
+  border-radius: var(--radius-sm);
+}
+
+.student-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.student-checkbox:hover {
+  background: var(--bg-cream);
+}
+
+.student-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent-teal);
+  cursor: pointer;
+}
+
+.student-checkbox .checkbox-avatar {
+  font-size: 1.3rem;
+}
+
+.student-checkbox .checkbox-name {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.student-checkbox .checkbox-class {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: var(--bg-blue);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-xl);
+}
+
+.select-all-btn {
+  align-self: flex-start;
+  padding: 0.3rem 0.8rem;
+  background: var(--bg-cream);
+  border: 1px solid #e0e0e0;
+  border-radius: var(--radius-xl);
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.select-all-btn:hover {
+  background: var(--bg-blue);
+  color: var(--text-primary);
+}
+
+.create-btn {
+  padding: 0.9rem;
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.5rem;
+}
+
+.create-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.create-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-success {
+  background: #e8f5e9;
+  color: #27ae60;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  text-align: center;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+/* Classes List */
+.classes-list-section {
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.classes-list-header {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.class-count-badge {
+  background: var(--bg-blue);
+  color: #2980b9;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.8rem;
+}
+
+.classes-list {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.schedule-class-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #f0f0f0;
+  transition: all 0.2s;
+}
+
+.schedule-class-card:hover {
+  border-color: var(--accent-teal);
+  box-shadow: var(--shadow-sm);
+}
+
+.schedule-class-card.live-card {
+  border-color: #e74c3c;
+  background: #fff5f5;
+}
+
+.class-status-indicator {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.class-status-indicator.scheduled { background: var(--bg-blue); }
+.class-status-indicator.live { background: #ffe0e0; animation: pulse 1.5s infinite; }
+.class-status-indicator.ended { background: #f5f5f5; }
+
+.class-card-info {
+  flex: 1;
+}
+
+.class-card-info h4 {
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.class-card-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.class-card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.class-action-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--radius-xl);
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.class-action-btn.start {
+  background: var(--gradient-nature);
+  color: white;
+}
+
+.class-action-btn.end {
+  background: var(--gradient-warm);
+  color: white;
+}
+
+.class-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.no-classes-msg {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.no-classes-msg .empty-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .scheduler-grid {
+    grid-template-columns: 1fr;
+  }
+}

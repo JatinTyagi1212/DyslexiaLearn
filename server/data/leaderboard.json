@@ -1,0 +1,74 @@
+[
+  {
+    "rank": 1,
+    "userId": "student6",
+    "name": "Ananya",
+    "avatarId": 6,
+    "class": 5,
+    "totalPoints": 680,
+    "badges": ["first-game", "reading-star", "7-day-streak"],
+    "village": "Rampur",
+    "district": "Lucknow",
+    "state": "Uttar Pradesh"
+  },
+  {
+    "rank": 2,
+    "userId": "student5",
+    "name": "Kabir",
+    "avatarId": 5,
+    "class": 4,
+    "totalPoints": 510,
+    "badges": ["first-game", "7-day-streak"],
+    "village": "Govindpur",
+    "district": "Patna",
+    "state": "Bihar"
+  },
+  {
+    "rank": 3,
+    "userId": "student3",
+    "name": "Arjun",
+    "avatarId": 3,
+    "class": 3,
+    "totalPoints": 420,
+    "badges": ["first-game", "reading-star", "7-day-streak"],
+    "village": "Sundarpur",
+    "district": "Lucknow",
+    "state": "Uttar Pradesh"
+  },
+  {
+    "rank": 4,
+    "userId": "student4",
+    "name": "Meera",
+    "avatarId": 4,
+    "class": 3,
+    "totalPoints": 350,
+    "badges": ["first-game", "reading-star"],
+    "village": "Sundarpur",
+    "district": "Patna",
+    "state": "Bihar"
+  },
+  {
+    "rank": 5,
+    "userId": "student2",
+    "name": "Diya",
+    "avatarId": 2,
+    "class": 2,
+    "totalPoints": 280,
+    "badges": ["first-game", "reading-star"],
+    "village": "Rampur",
+    "district": "Lucknow",
+    "state": "Uttar Pradesh"
+  },
+  {
+    "rank": 6,
+    "userId": "student1",
+    "name": "Aarav",
+    "avatarId": 1,
+    "class": 1,
+    "totalPoints": 150,
+    "badges": ["first-game"],
+    "village": "Rampur",
+    "district": "Lucknow",
+    "state": "Uttar Pradesh"
+  }
+]
