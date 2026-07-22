@@ -1,52 +1,92 @@
-# 🧠 DyslexiaLearn
+🌟 DysPlay (formerly DyslexiaLearn)
 
-> **Empowering dyslexic students in rural India through gamified, accessible education.**
+Giving Dyslexic Minds the Sky They Need to Shine.
 
-![Project Status](https://img.shields.io/badge/Status-Active-success)
-![License](https://img.shields.io/badge/License-MIT-blue)
-![React](https://img.shields.io/badge/Frontend-React_18-61DAFB?logo=react)
-![Node](https://img.shields.io/badge/Backend-Node.js-339933?logo=nodedotjs)
+An inclusive, AI-powered gamified learning ecosystem that replaces text-heavy, high-stress classrooms with sensory-safe play, designed specifically to support dyslexic learners (Classes 1-5) and empower their parents.
 
-## 📌 The Problem
-In rural India, learning disabilities like dyslexia frequently go undiagnosed or unsupported due to a lack of specialized educators and resources. Students often face frustration with traditional text-heavy learning, leading to high dropout rates.
+🚀 The Problem & Our Solution
 
-## 💡 The Solution
-**DyslexiaLearn** is an interactive, full-stack educational platform built specifically for neurodivergent minds. By combining proven learning principles with engaging game mechanics, the platform bypasses traditional reading barriers and makes education accessible, competitive, and fun.
+Over 35 million children in India navigate the education system with dyslexia. Standard EdTech applications rely on harsh timers, flashing buzzers, and cluttered UIs that trigger sensory overload and reading anxiety. Parents are often left in the dark with meaningless "5/10" scores and no actionable data.
 
-### ✨ Key Features
-* **Accessibility First:** The entire UI is built using the **OpenDyslexic** font, high-contrast themes, Text-to-Speech support, and large, forgiving click targets.
-* **Interactive Games:** Custom-built modules including *Phonics Blender*, *Word Tracker*, *Spelling Memory*, and *Reading Fluency*.
-* **Curated Video Lessons:** Subject-wise YouTube educational content optimized for visual learners.
-* **Live Virtual Classrooms:** A dedicated portal for teachers to schedule and manage accessible remote sessions.
-* **Tiered Leaderboards:** Village, District, and State-level gamification to encourage consistent practice.
-* **Teacher Dashboard:** Comprehensive tracking of student progress and performance analytics.
+DysPlay solves this by offering a three-tier ecosystem:
 
----
+For Students: Sensory-safe, effort-based gamification using OpenDyslexic typography, low-contrast palettes, and zero harsh timers.
 
-## 📸 Platform Previews
-*(Note: Drag and drop 2-3 screenshots of your platform here! For example: The Student Dashboard, a Phonics Game, and the Teacher Portal)*
+For Parents: An actionable AI dashboard that translates raw gameplay data into targeted, real-world physical exercises to do at home.
 
----
+For Teachers: A comprehensive dashboard to track progress, assign modules, and host virtual classrooms.
 
-## 🛠️ Technical Architecture
+✨ Core Pillars & Features
 
-| Layer | Technologies Used |
-| :--- | :--- |
-| **Frontend** | React 18, React Router v6, Vite, Vanilla CSS |
-| **Backend** | Node.js, Express.js |
-| **Authentication** | JWT (JSON Web Tokens), bcryptjs |
-| **Data Storage** | JSON file-based storage (Optimized for low-resource deployment) |
+Sensory-Safe Gamification: We replace traditional modules with multi-sensory, effort-based games. By using OpenDyslexic fonts, calming pastels, and a unified Audio Sprite architecture, we eliminate reading anxiety and sensory overlap.
 
----
+Neural Skill-Building Games:
 
-## 🚀 Quick Start Guide
+Phonics Blender: Targets phonemic awareness and cures sound-to-letter confusion.
 
-Want to run DyslexiaLearn locally? Follow these steps:
+Visual Tracking (Deep Sea Spelling): Cures eye-tracking fatigue by training the brain to isolate target words.
 
-### Prerequisites
-* [Node.js](https://nodejs.org/) v18 or higher installed on your machine.
+Spelling Memory: Improves retention of non-phonetic sight words through pattern recognition.
 
-### 1. Clone the repository
-```bash
-git clone [https://github.com/JatinTyagi1212/DyslexiaLearn.git](https://github.com/JatinTyagi1212/DyslexiaLearn.git)
+Actionable AI Parent Dashboard: An adaptive LLM backend translates raw gameplay data into personalized progress reports, giving parents targeted offline exercises (like 'b' and 'd' reversals).
+
+Engineered for Scale: Built with unified Audio Sprites and offline-first capabilities, ensuring seamless, low-bandwidth access for rural Indian families.
+
+Distraction-Free Lectures & Live Classes: A custom video wrapper strips out algorithms and comments, while native WebRTC integration allows special educators to host remote sessions directly within the app.
+
+📸 Platform Previews
+
+(Note: Drag and drop 2-3 screenshots of your platform here! For example: The Student Dashboard, a Phonics Game, and the Teacher Portal)
+
+🛠️ Technical Architecture
+
+Layer
+
+Technologies Used
+
+Frontend
+
+React 18, React Router v6, Vite, Vanilla CSS
+
+Backend
+
+Node.js, Express.js, LLM API Integration
+
+Authentication
+
+JWT (JSON Web Tokens), bcryptjs
+
+Data Storage
+
+JSON file-based storage (Optimized for low-resource deployment)
+
+🚀 Quick Start Guide
+
+Want to run DysPlay locally? Follow these steps:
+
+Prerequisites
+
+Node.js v18 or higher installed on your machine.
+
+1. Clone the repository
+
+git clone https://github.com/JatinTyagi1212/DyslexiaLearn.git
 cd DyslexiaLearn
+
+
+2. Install dependencies
+
+# Install frontend dependencies
+npm install
+
+# (If applicable) Navigate to your backend directory and install backend dependencies
+# cd backend && npm install
+
+
+3. Start the application
+
+# Start the frontend server
+npm run dev
+
+# (If applicable) Start the backend server in a separate terminal
+# npm run start
