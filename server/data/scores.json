@@ -160,5 +160,14 @@
     "points": 260,
     "accuracy": 97,
     "completedAt": "2026-06-05T15:30:00.000Z"
+  },
+  {
+    "id": "6040feb1-bcc0-454c-9507-b4bf5518a85b",
+    "userId": "student1",
+    "gameId": "mod-c2-science-2",
+    "gameTitle": "Water Cycle",
+    "points": 80,
+    "accuracy": 100,
+    "completedAt": "2026-07-13T05:29:54.069Z"
   }
 ]

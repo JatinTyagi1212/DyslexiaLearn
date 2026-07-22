@@ -18,12 +18,20 @@ import TeacherLayout from './pages/teacher/TeacherLayout.jsx';
 import TeacherDashboard from './pages/teacher/TeacherDashboard.jsx';
 import StudentManager from './pages/teacher/StudentManager.jsx';
 import LiveClassScheduler from './pages/teacher/LiveClassScheduler.jsx';
+import { SensoryProvider } from './context/SensoryContext.jsx';
+import DeepSeaSpelling from './pages/student/games/DeepSeaSpelling.jsx';
+import ParentLayout from './pages/parent/ParentLayout.jsx';
+import ParentDashboard from './pages/parent/ParentDashboard.jsx';
+import AIReport from './pages/parent/AIReport.jsx';
+import CountingFun from './pages/student/games/CountingFun.jsx';
+import WaterCycle from './pages/student/games/WaterCycle.jsx';
 
 function App() {
   return (
     <AuthProvider>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
+      <SensoryProvider>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
 
         {/* Student Routes */}
@@ -42,6 +50,9 @@ function App() {
           <Route path="games/word-tracker" element={<WordTracker />} />
           <Route path="games/spelling-memory" element={<SpellingMemory />} />
           <Route path="games/reading-fluency" element={<ReadingFluency />} />
+          <Route path="games/deep-sea-spelling" element={<DeepSeaSpelling />} />
+          <Route path="games/counting-fun" element={<CountingFun />} />
+          <Route path="games/water-cycle" element={<WaterCycle />} />
           <Route path="lessons" element={<VideoLessons />} />
           <Route path="lessons/:id" element={<VideoPlayer />} />
           <Route path="leaderboard" element={<Leaderboard />} />
@@ -64,9 +75,24 @@ function App() {
           <Route path="schedule" element={<LiveClassScheduler />} />
         </Route>
 
+        {/* Parent Routes */}
+        <Route
+          path="/parent"
+          element={
+            <ProtectedRoute role="parent">
+              <ParentLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<ParentDashboard />} />
+          <Route path="report" element={<AIReport />} />
+        </Route>
+
         {/* Catch-all */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </SensoryProvider>
     </AuthProvider>
   );
 }

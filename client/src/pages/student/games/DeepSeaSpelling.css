@@ -1,0 +1,614 @@
+/* ===========================
+   Deep Sea Spelling — CSS
+   =========================== */
+
+.deep-sea-game {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a1628 0%, #1a3a5c 50%, #2d6a9f 100%);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+}
+
+/* === Wave decoration at top === */
+.deep-sea-game::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -10%;
+  width: 120%;
+  height: 100px;
+  background: rgba(78, 205, 196, 0.08);
+  border-radius: 0 0 50% 50%;
+  animation: waveMotion 6s ease-in-out infinite;
+  z-index: 0;
+}
+
+.deep-sea-game::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -5%;
+  width: 110%;
+  height: 80px;
+  background: rgba(78, 205, 196, 0.05);
+  border-radius: 0 0 40% 60%;
+  animation: waveMotion 8s ease-in-out infinite reverse;
+  z-index: 0;
+}
+
+@keyframes waveMotion {
+  0%, 100% {
+    transform: translateX(0) skewY(0deg);
+  }
+  25% {
+    transform: translateX(20px) skewY(-1deg);
+  }
+  50% {
+    transform: translateX(-10px) skewY(1deg);
+  }
+  75% {
+    transform: translateX(15px) skewY(-0.5deg);
+  }
+}
+
+/* === Top bar === */
+.ds-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.ds-back-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+
+.ds-back-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.ds-score-display {
+  font-size: 18px;
+  font-weight: 700;
+  color: #4ECDC4;
+  background: rgba(78, 205, 196, 0.12);
+  padding: 8px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(78, 205, 196, 0.3);
+}
+
+/* === Progress bar === */
+.ds-progress-bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  margin-bottom: 28px;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.ds-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ECDC4, #44bd9e);
+  border-radius: 30px;
+  transition: width 0.5s ease;
+}
+
+/* === Content area === */
+.ds-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.ds-title {
+  font-size: 24px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* === Target word display === */
+.ds-word-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.ds-target-word {
+  font-size: 48px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 20px rgba(78, 205, 196, 0.4), 0 4px 8px rgba(0, 0, 0, 0.3);
+  font-family: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+}
+
+.ds-word-hint {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 700;
+}
+
+/* === Letter slots === */
+.ds-letter-slots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.ds-letter-slot {
+  width: 60px;
+  height: 70px;
+  border: 3px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+  transition: all 0.3s ease;
+  font-family: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+}
+
+.ds-slot-filled {
+  border-style: solid;
+  border-color: #4ECDC4;
+  color: white;
+  background: rgba(78, 205, 196, 0.15);
+  box-shadow: 0 0 15px rgba(78, 205, 196, 0.6), 0 0 30px rgba(78, 205, 196, 0.2);
+  animation: slotFillPop 0.4s ease;
+}
+
+@keyframes slotFillPop {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* === Feedback === */
+.ds-feedback {
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  animation: dsFeedbackIn 0.3s ease;
+  display: inline-block;
+}
+
+@keyframes dsFeedbackIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ds-feedback.success {
+  background: rgba(78, 205, 196, 0.2);
+  color: #4ECDC4;
+  border: 1px solid rgba(78, 205, 196, 0.3);
+}
+
+.ds-feedback.error {
+  background: rgba(255, 165, 0, 0.15);
+  color: #FFB347;
+  border: 1px solid rgba(255, 165, 0, 0.3);
+}
+
+.ds-feedback.complete {
+  background: rgba(78, 205, 196, 0.2);
+  color: #4ECDC4;
+  border: 1px solid rgba(78, 205, 196, 0.3);
+  font-size: 18px;
+}
+
+/* === Bubble pool === */
+.ds-bubble-pool {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 24px;
+}
+
+/* === Bubbles === */
+.ds-bubble {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 4px solid #4ECDC4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: floatUp 8s linear infinite;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  backdrop-filter: blur(2px);
+}
+
+.ds-bubble::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 16px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+
+.ds-bubble:hover {
+  background: #ffffff;
+  box-shadow: 0 0 20px rgba(78, 205, 196, 0.8);
+  border-color: #FDCB6E;
+}
+
+.ds-bubble:active {
+  transform: scale(0.92);
+}
+
+.ds-bubble-letter {
+  color: #0a1628;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+  z-index: 1;
+  user-select: none;
+  /* Letters must NOT rotate or warp */
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Fading bubble */
+.ds-bubble-fading {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-100px);
+  }
+}
+
+/* Stagger bubble delays */
+.ds-bubble-delay-0 { animation-delay: 0s; }
+.ds-bubble-delay-1 { animation-delay: 0.8s; }
+.ds-bubble-delay-2 { animation-delay: 1.6s; }
+.ds-bubble-delay-3 { animation-delay: 2.4s; }
+.ds-bubble-delay-4 { animation-delay: 3.2s; }
+.ds-bubble-delay-5 { animation-delay: 4.0s; }
+.ds-bubble-delay-6 { animation-delay: 4.8s; }
+.ds-bubble-delay-7 { animation-delay: 5.6s; }
+.ds-bubble-delay-8 { animation-delay: 6.4s; }
+.ds-bubble-delay-9 { animation-delay: 7.2s; }
+
+/* === Seaweed decorations === */
+.ds-seaweed-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.ds-seaweed {
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  border-radius: 50% 50% 0 0;
+  animation: seaweedSway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.ds-seaweed-1 {
+  left: 5%;
+  height: 80px;
+  background: linear-gradient(180deg, #2d8a5e, #1a5c3a);
+  animation-delay: 0s;
+}
+
+.ds-seaweed-2 {
+  left: 12%;
+  height: 100px;
+  background: linear-gradient(180deg, #34a065, #1f6b42);
+  animation-delay: 0.5s;
+  width: 16px;
+}
+
+.ds-seaweed-3 {
+  right: 15%;
+  height: 90px;
+  background: linear-gradient(180deg, #2d8a5e, #1a5c3a);
+  animation-delay: 1s;
+}
+
+.ds-seaweed-4 {
+  right: 8%;
+  height: 70px;
+  background: linear-gradient(180deg, #34a065, #1f6b42);
+  animation-delay: 1.5s;
+  width: 14px;
+}
+
+.ds-seaweed-5 {
+  left: 30%;
+  height: 60px;
+  background: linear-gradient(180deg, #2d8a5e, #1a5c3a);
+  animation-delay: 0.8s;
+  width: 12px;
+}
+
+/* Coral elements */
+.ds-coral {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50% 50% 10% 10%;
+}
+
+.ds-coral-1 {
+  left: 20%;
+  width: 40px;
+  height: 35px;
+  background: linear-gradient(180deg, #e74c6f, #c0392b);
+}
+
+.ds-coral-2 {
+  right: 25%;
+  width: 50px;
+  height: 30px;
+  background: linear-gradient(180deg, #f39c12, #e67e22);
+  border-radius: 30% 70% 10% 10%;
+}
+
+.ds-coral-3 {
+  left: 50%;
+  width: 35px;
+  height: 28px;
+  background: linear-gradient(180deg, #e74c6f, #a93252);
+  border-radius: 60% 40% 10% 10%;
+}
+
+/* Sand bottom */
+.ds-sand {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(180deg, rgba(194, 178, 128, 0.3), rgba(194, 178, 128, 0.5));
+  border-radius: 50% 50% 0 0;
+}
+
+@keyframes seaweedSway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+/* === Celebration screen === */
+.ds-celebration {
+  text-align: center;
+  padding: 48px 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-celebration-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.ds-star-particle {
+  position: absolute;
+  animation: dsConfetti 3s ease-out infinite;
+}
+
+@keyframes dsConfetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.ds-celebration-icon {
+  font-size: 80px;
+  display: block;
+  margin-bottom: 16px;
+  animation: dsBounce 1s infinite;
+}
+
+@keyframes dsBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.ds-celebration-title {
+  font-size: 36px;
+  background: linear-gradient(135deg, #4ECDC4, #44bd9e, #2d6a9f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  font-family: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+}
+
+.ds-celebration-subtitle {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 28px;
+}
+
+.ds-celebration-stats {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.ds-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(78, 205, 196, 0.1);
+  border: 1px solid rgba(78, 205, 196, 0.2);
+  padding: 20px 32px;
+  border-radius: 16px;
+}
+
+.ds-stat-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.ds-stat-value {
+  font-size: 40px;
+  font-weight: 700;
+  color: #4ECDC4;
+  line-height: 1;
+}
+
+.ds-celebration-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ds-btn {
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-family: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  min-height: 44px;
+}
+
+.ds-btn-teal {
+  background: linear-gradient(135deg, #4ECDC4, #44bd9e);
+  color: white;
+  box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+}
+
+.ds-btn-teal:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(78, 205, 196, 0.5);
+}
+
+.ds-btn-coral {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.ds-btn-coral:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* === Mobile === */
+@media (max-width: 600px) {
+  .deep-sea-game {
+    padding: 16px;
+  }
+
+  .ds-target-word {
+    font-size: 32px;
+  }
+
+  .ds-letter-slot {
+    width: 48px;
+    height: 58px;
+    font-size: 24px;
+  }
+
+  .ds-bubble {
+    width: 56px;
+    height: 56px;
+  }
+
+  .ds-bubble-letter {
+    font-size: 22px;
+  }
+
+  .ds-bubble-pool {
+    height: 280px;
+  }
+
+  .ds-letter-slots {
+    gap: 8px;
+  }
+
+  .ds-celebration-title {
+    font-size: 28px;
+  }
+
+  .ds-stat-value {
+    font-size: 32px;
+  }
+}

@@ -15,7 +15,7 @@ function LoginPage() {
   // If already authenticated, redirect (but only on initial load)
   useEffect(() => {
     if (isAuthenticated && user) {
-      const target = user.role === 'teacher' ? '/teacher' : '/student';
+      const target = user.role === 'teacher' ? '/teacher' : user.role === 'parent' ? '/parent' : '/student';
       navigate(target, { replace: true });
     }
   }, []); // Empty dependency array - only run once on mount
@@ -37,7 +37,7 @@ function LoginPage() {
     setLoading(true);
     try {
       const loggedInUser = await login(email, password);
-      const target = loggedInUser.role === 'teacher' ? '/teacher' : '/student';
+      const target = loggedInUser.role === 'teacher' ? '/teacher' : loggedInUser.role === 'parent' ? '/parent' : '/student';
       navigate(target, { replace: true });
     } catch (err) {
       setError(err.message || 'Login failed. Please check your credentials.');
@@ -84,6 +84,13 @@ function LoginPage() {
               type="button"
             >
               <span>👨‍🏫</span> Teacher
+            </button>
+            <button
+              className={`role-tab ${role === 'parent' ? 'role-tab-active' : ''}`}
+              onClick={() => setRole('parent')}
+              type="button"
+            >
+              <span>👨‍👩‍👧</span> Parent
             </button>
           </div>
 
@@ -157,6 +164,11 @@ function LoginPage() {
               <div className="demo-card" onClick={() => { setEmail('priya@dyslexialearn.com'); setPassword('password123'); setRole('teacher'); }} style={{ cursor: 'pointer' }}>
                 <span className="demo-role-badge badge badge-purple">Teacher</span>
                 <p className="demo-email">priya@dyslexialearn.com</p>
+                <p className="demo-pass">password123</p>
+              </div>
+              <div className="demo-card" onClick={() => { setEmail('sunita@dyslexialearn.com'); setPassword('password123'); setRole('parent'); }} style={{ cursor: 'pointer' }}>
+                <span className="demo-role-badge badge" style={{ background: 'linear-gradient(135deg, #FF6B6B, #ee5a24)', color: 'white' }}>Parent</span>
+                <p className="demo-email">sunita@dyslexialearn.com</p>
                 <p className="demo-pass">password123</p>
               </div>
             </div>

@@ -23,6 +23,16 @@ function writeUsers(users) {
 
 function sanitizeUser(user) {
   const { password, ...safe } = user;
+  // If childIds references exist, ensure no nested password data leaks
+  if (safe.childIds && Array.isArray(safe.childIds)) {
+    safe.childIds = safe.childIds.map(child => {
+      if (typeof child === 'object' && child !== null) {
+        const { password: _pw, ...safeChild } = child;
+        return safeChild;
+      }
+      return child;
+    });
+  }
   return safe;
 }
 
@@ -69,7 +79,7 @@ router.post('/login', async (req, res) => {
 // POST /api/auth/register
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password, role, class: userClass, village, district, state, avatarId, teacherId } = req.body;
+    const { name, email, password, role, class: userClass, village, district, state, avatarId, teacherId, childIds, parentId } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({ error: 'Name, email, and password are required.' });
@@ -85,12 +95,14 @@ router.post('/register', async (req, res) => {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
+    const validRole = role || 'student';
+
     const newUser = {
       id: uuidv4(),
       name,
       email,
       password: hashedPassword,
-      role: role || 'student',
+      role: validRole,
       class: userClass || null,
       village: village || '',
       district: district || '',
@@ -98,7 +110,9 @@ router.post('/register', async (req, res) => {
       avatarId: avatarId || 1,
       totalPoints: 0,
       badges: [],
-      teacherId: teacherId || null
+      teacherId: teacherId || null,
+      childIds: validRole === 'parent' ? (childIds || []) : [],
+      parentId: parentId || null
     };
 
     users.push(newUser);

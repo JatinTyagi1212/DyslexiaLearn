@@ -9,7 +9,7 @@ function ProtectedRoute({ children, role }) {
   }
 
   if (role && user?.role !== role) {
-    const redirectPath = user?.role === 'teacher' ? '/teacher' : '/student';
+    const redirectPath = user?.role === 'teacher' ? '/teacher' : user?.role === 'parent' ? '/parent' : '/student';
     return <Navigate to={redirectPath} replace />;
   }
 

@@ -12,7 +12,9 @@
     "avatarId": 1,
     "totalPoints": 0,
     "badges": [],
-    "teacherId": null
+    "teacherId": null,
+    "childIds": [],
+    "parentId": null
   },
   {
     "id": "teacher2",
@@ -27,7 +29,9 @@
     "avatarId": 2,
     "totalPoints": 0,
     "badges": [],
-    "teacherId": null
+    "teacherId": null,
+    "childIds": [],
+    "parentId": null
   },
   {
     "id": "student1",
@@ -40,9 +44,13 @@
     "district": "Lucknow",
     "state": "Uttar Pradesh",
     "avatarId": 1,
-    "totalPoints": 150,
-    "badges": ["first-game"],
-    "teacherId": "teacher1"
+    "totalPoints": 230,
+    "badges": [
+      "first-game"
+    ],
+    "teacherId": "teacher1",
+    "childIds": [],
+    "parentId": "parent1"
   },
   {
     "id": "student2",
@@ -56,8 +64,13 @@
     "state": "Uttar Pradesh",
     "avatarId": 2,
     "totalPoints": 280,
-    "badges": ["first-game", "reading-star"],
-    "teacherId": "teacher1"
+    "badges": [
+      "first-game",
+      "reading-star"
+    ],
+    "teacherId": "teacher1",
+    "childIds": [],
+    "parentId": null
   },
   {
     "id": "student3",
@@ -71,8 +84,14 @@
     "state": "Uttar Pradesh",
     "avatarId": 3,
     "totalPoints": 420,
-    "badges": ["first-game", "reading-star", "7-day-streak"],
-    "teacherId": "teacher1"
+    "badges": [
+      "first-game",
+      "reading-star",
+      "7-day-streak"
+    ],
+    "teacherId": "teacher1",
+    "childIds": [],
+    "parentId": null
   },
   {
     "id": "student4",
@@ -86,8 +105,13 @@
     "state": "Bihar",
     "avatarId": 4,
     "totalPoints": 350,
-    "badges": ["first-game", "reading-star"],
-    "teacherId": "teacher2"
+    "badges": [
+      "first-game",
+      "reading-star"
+    ],
+    "teacherId": "teacher2",
+    "childIds": [],
+    "parentId": null
   },
   {
     "id": "student5",
@@ -101,8 +125,13 @@
     "state": "Bihar",
     "avatarId": 5,
     "totalPoints": 510,
-    "badges": ["first-game", "7-day-streak"],
-    "teacherId": "teacher2"
+    "badges": [
+      "first-game",
+      "7-day-streak"
+    ],
+    "teacherId": "teacher2",
+    "childIds": [],
+    "parentId": null
   },
   {
     "id": "student6",
@@ -116,7 +145,32 @@
     "state": "Uttar Pradesh",
     "avatarId": 6,
     "totalPoints": 680,
-    "badges": ["first-game", "reading-star", "7-day-streak"],
-    "teacherId": "teacher1"
+    "badges": [
+      "first-game",
+      "reading-star",
+      "7-day-streak"
+    ],
+    "teacherId": "teacher1",
+    "childIds": [],
+    "parentId": null
+  },
+  {
+    "id": "parent1",
+    "name": "Mrs. Sunita Kumar",
+    "email": "sunita@dyslexialearn.com",
+    "password": "$2a$10$R/VVFMg.VqQgp160dIt56ug0vt.1bfaM/V/GG9JNYJy/C0QYFoFAG",
+    "role": "parent",
+    "class": null,
+    "village": "Rampur",
+    "district": "Lucknow",
+    "state": "Uttar Pradesh",
+    "avatarId": 1,
+    "totalPoints": 0,
+    "badges": [],
+    "teacherId": null,
+    "childIds": [
+      "student1"
+    ],
+    "parentId": null
   }
 ]

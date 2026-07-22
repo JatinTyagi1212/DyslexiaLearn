@@ -43,13 +43,14 @@ function TTSButton({ text, size = 24 }) {
         background: speaking
           ? 'linear-gradient(135deg, #FF6B6B, #ee5a24)'
           : 'linear-gradient(135deg, #4ECDC4, #44bd9e)',
-        border: 'none',
+        border: '3px solid rgba(0,0,0,0.1)',
+        borderBottomWidth: '6px',
         borderRadius: '50%',
         cursor: 'pointer',
-        transition: 'all 0.25s ease',
+        transition: 'all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55)',
         boxShadow: speaking
-          ? '0 0 16px rgba(255,107,107,0.4)'
-          : '0 2px 8px rgba(78,205,196,0.3)',
+          ? '0 0 0 rgba(0,0,0,0.1), inset 0 3px 5px rgba(0,0,0,0.2)'
+          : '0 4px 0 rgba(0,0,0,0.1), 0 8px 15px rgba(0,0,0,0.1)',
         transform: speaking ? 'scale(1.1)' : 'scale(1)',
         fontSize: size,
         lineHeight: 1,

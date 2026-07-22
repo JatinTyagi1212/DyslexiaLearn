@@ -16,10 +16,15 @@ const TEACHER_LINKS = [
   { to: '/teacher/schedule', icon: '📅', label: 'Schedule' },
 ];
 
+const PARENT_LINKS = [
+  { to: '/parent/dashboard', icon: '📊', label: 'Dashboard' },
+  { to: '/parent/report', icon: '🤖', label: 'AI Report' },
+];
+
 function Sidebar({ collapsed = false, onToggle }) {
   const { user } = useAuth();
   const location = useLocation();
-  const links = user?.role === 'teacher' ? TEACHER_LINKS : STUDENT_LINKS;
+  const links = user?.role === 'teacher' ? TEACHER_LINKS : user?.role === 'parent' ? PARENT_LINKS : STUDENT_LINKS;
 
   return (
     <>
@@ -35,6 +40,7 @@ function Sidebar({ collapsed = false, onToggle }) {
               location.pathname === link.to ||
               (link.to !== '/student/dashboard' &&
                 link.to !== '/teacher/dashboard' &&
+                link.to !== '/parent/dashboard' &&
                 location.pathname.startsWith(link.to));
 
             return (

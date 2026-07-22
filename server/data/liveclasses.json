@@ -5,7 +5,7 @@
     "teacherId": "teacher1",
     "teacherName": "Ms. Priya Sharma",
     "scheduledAt": "2026-06-06T14:37:00.000Z",
-    "status": "live",
+    "status": "ended",
     "studentIds": [
       "student1",
       "student2",

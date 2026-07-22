@@ -29,38 +29,45 @@
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   color: var(--text-secondary);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-md);
   font-weight: 700;
   text-decoration: none;
-  transition: all var(--transition-fast);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   position: relative;
   min-height: 52px;
+  border: 3px solid transparent;
 }
 
 .sidebar-link:hover {
-  background: rgba(78, 205, 196, 0.08);
+  background: var(--bg-white);
   color: var(--text-primary);
-  transform: translateX(4px);
+  transform: translateX(6px) scale(1.02);
+  border-color: rgba(78, 205, 196, 0.3);
+  box-shadow: 0 4px 12px rgba(78, 205, 196, 0.15);
 }
 
 .sidebar-link-active {
-  background: linear-gradient(135deg, rgba(78, 205, 196, 0.15), rgba(162, 155, 254, 0.1));
+  background: var(--gradient-nature);
   color: var(--text-primary);
-  box-shadow: var(--shadow-sm);
+  border-color: rgba(0, 0, 0, 0.1);
+  border-bottom-width: 6px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.1), 0 8px 16px rgba(0,0,0,0.1);
+  margin-bottom: 4px;
 }
 
 .sidebar-link-active .sidebar-icon {
-  transform: scale(1.15);
+  transform: scale(1.25);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
 }
 
 .sidebar-icon {
-  font-size: 24px;
+  font-size: 28px;
   line-height: 1;
-  min-width: 32px;
+  min-width: 36px;
   text-align: center;
-  transition: transform var(--transition-fast);
+  transition: transform var(--transition-spring);
   flex-shrink: 0;
 }
 

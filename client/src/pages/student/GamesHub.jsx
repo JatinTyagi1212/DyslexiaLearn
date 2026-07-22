@@ -3,6 +3,30 @@ import './GamesHub.css';
 
 const GAMES = [
   {
+    id: 'deep-sea-spelling',
+    icon: '🌊',
+    title: 'Deep Sea Spelling',
+    description: 'Spell words by catching underwater letter bubbles!',
+    gradient: 'linear-gradient(180deg, #0a1628 0%, #2d6a9f 100%)',
+    shadow: '0 8px 32px rgba(45, 106, 159, 0.4)',
+  },
+  {
+    id: 'counting-fun',
+    icon: '🔢',
+    title: 'Counting Fun',
+    description: 'Count the playful items and tap the correct number!',
+    gradient: 'linear-gradient(135deg, #FFE66D, #FDCB6E)',
+    shadow: '0 8px 24px rgba(255, 230, 109, 0.3)',
+  },
+  {
+    id: 'water-cycle',
+    icon: '💧',
+    title: 'Water Cycle',
+    description: 'Follow the water drop on an amazing journey!',
+    gradient: 'linear-gradient(135deg, #00f2fe, #4facfe)',
+    shadow: '0 8px 24px rgba(79, 172, 254, 0.3)',
+  },
+  {
     id: 'phonics-blender',
     icon: '🔤',
     title: 'Phonics Blender',

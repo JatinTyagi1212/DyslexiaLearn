@@ -6,6 +6,7 @@ import TTSButton from '../../components/TTSButton.jsx';
 import ProgressRing from '../../components/ProgressRing.jsx';
 import BadgeCard from '../../components/BadgeCard.jsx';
 import LoadingSpinner from '../../components/LoadingSpinner.jsx';
+import SensoryControlPanel from '../../components/SensoryControlPanel.jsx';
 import './StudentDashboard.css';
 
 const AVATAR_EMOJIS = ['😊', '😎', '🤓', '🦊', '🐱', '🐸', '🦁', '🐼', '🐨', '🦄'];
@@ -40,6 +41,13 @@ const QUICK_LINKS = [
     shadow: '0 8px 24px rgba(162, 155, 254, 0.3)',
     live: true,
   },
+  {
+    to: '/student/games/deep-sea-spelling',
+    icon: '🌊',
+    label: 'Deep Sea Spelling',
+    gradient: 'linear-gradient(180deg, #0a1628 0%, #2d6a9f 100%)',
+    shadow: '0 8px 24px rgba(45, 106, 159, 0.3)',
+  },
 ];
 
 const BADGE_TYPES = [
@@ -50,6 +58,32 @@ const BADGE_TYPES = [
   'science-explorer',
   'perfect-score',
 ];
+
+const Mascot = () => (
+  <div 
+    className="mascot animate-float" 
+    style={{
+      position: 'fixed',
+      bottom: '40px',
+      right: '40px',
+      fontSize: '100px',
+      zIndex: 100,
+      cursor: 'pointer',
+      filter: 'drop-shadow(0 15px 20px rgba(0,0,0,0.25))',
+      transition: 'transform 0.2s ease'
+    }}
+    onMouseOver={(e) => e.target.style.transform = 'scale(1.2)'}
+    onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
+    onClick={(e) => {
+      e.target.style.animation = 'none';
+      setTimeout(() => e.target.style.animation = 'wiggle 0.5s ease-in-out', 10);
+      setTimeout(() => e.target.style.animation = 'float 6s ease-in-out infinite', 510);
+    }}
+    title="I'm here to help!"
+  >
+    🤖
+  </div>
+);
 
 function StudentDashboard() {
   const { user } = useAuth();
@@ -137,7 +171,7 @@ function StudentDashboard() {
           {QUICK_LINKS.map((link, idx) => (
             <button
               key={link.to}
-              className={`quick-tile animate-fadeInUp stagger-${idx + 1}`}
+              className={`quick-tile animate-fadeInUp stagger-${idx + 1} animate-wiggle`}
               style={{ background: link.gradient, boxShadow: link.shadow }}
               onClick={() => navigate(link.to)}
             >
@@ -192,6 +226,8 @@ function StudentDashboard() {
           </div>
         )}
       </section>
+      <Mascot />
+      <SensoryControlPanel />
     </div>
   );
 }

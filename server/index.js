@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 3002;
 
 // Middleware
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: '*', // Wildcard enabled to accept requests from Vercel
   credentials: true
 }));
 app.use(express.json());
@@ -39,7 +39,7 @@ app.use((err, req, res, next) => {
 
 // Start server with error handling
 const server = app.listen(PORT, () => {
-  console.log(`🚀 DysPlay server running on port ${PORT}`);
+  console.log(`🚀 Server running on port ${PORT}`);
 });
 
 // Handle port in use error
