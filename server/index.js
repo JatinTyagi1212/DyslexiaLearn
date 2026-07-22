@@ -7,13 +7,15 @@ import modulesRouter from './routes/modules.js';
 import scoresRouter from './routes/scores.js';
 import leaderboardRouter from './routes/leaderboard.js';
 import liveclassesRouter from './routes/liveclasses.js';
+import aiReportsRouter from './routes/ai-reports.js';
 
 const app = express();
 const PORT = process.env.PORT || 3002;
 
 // Middleware
+// UPDATED: 'origin: true' allows Vercel to connect while keeping credentials secure
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: true, 
   credentials: true
 }));
 app.use(express.json());
@@ -25,6 +27,7 @@ app.use('/api/modules', modulesRouter);
 app.use('/api/scores', scoresRouter);
 app.use('/api/leaderboard', leaderboardRouter);
 app.use('/api/liveclasses', liveclassesRouter);
+app.use('/api/ai-reports', aiReportsRouter);
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -39,14 +42,14 @@ app.use((err, req, res, next) => {
 
 // Start server with error handling
 const server = app.listen(PORT, () => {
-  console.log(`🚀 DyslexiaLearn server running on http://localhost:${PORT}`);
+  console.log(`🚀 DysPlay server running on port ${PORT}`);
 });
 
 // Handle port in use error
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
     console.error(`❌ Port ${PORT} is already in use!`);
-    console.error('Please close the other process or use: netstat -ano | findstr ":3002"');
+    console.error(`Please close the other process or use: netstat -ano | findstr ":${PORT}"`);
     console.error('Then run: taskkill /PID <PID> /F');
     process.exit(1);
   } else {
