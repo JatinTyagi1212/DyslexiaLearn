@@ -3,6 +3,30 @@ import './GamesHub.css';
 
 const GAMES = [
   {
+    id: 'calming-breath',
+    icon: '💜',
+    title: 'Calming Breath',
+    description: 'Breathe with the sleeping creature. Relax your mind and body.',
+    gradient: 'linear-gradient(135deg, #c87028, #a85020)',
+    shadow: '0 8px 32px rgba(180,80,30,0.4)',
+  },
+  {
+    id: 'word-fruits',
+    icon: '🍎',
+    title: 'Word Fruits',
+    description: 'Listen to the sound and pick the matching word fruit!',
+    gradient: 'linear-gradient(135deg, #a8d0e6, #ff758c)',
+    shadow: '0 8px 32px rgba(255, 117, 140, 0.4)',
+  },
+  {
+    id: 'letter-formation',
+    icon: '✍️',
+    title: 'Letter Formation',
+    description: 'Trace letters in a futuristic lab. Collect gems as you go!',
+    gradient: 'linear-gradient(135deg, #111111, #1a3c34)',
+    shadow: '0 8px 32px rgba(26, 60, 52, 0.4)',
+  },
+  {
     id: 'deep-sea-spelling',
     icon: '🌊',
     title: 'Deep Sea Spelling',

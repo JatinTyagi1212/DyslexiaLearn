@@ -25,6 +25,9 @@ import ParentDashboard from './pages/parent/ParentDashboard.jsx';
 import AIReport from './pages/parent/AIReport.jsx';
 import CountingFun from './pages/student/games/CountingFun.jsx';
 import WaterCycle from './pages/student/games/WaterCycle.jsx';
+import LetterFormation from './pages/student/games/LetterFormation.jsx';
+import WordFruits from './pages/student/games/WordFruits.jsx';
+import CalmingBreath from './pages/student/games/CalmingBreath.jsx';
 
 function App() {
   return (
@@ -53,6 +56,9 @@ function App() {
           <Route path="games/deep-sea-spelling" element={<DeepSeaSpelling />} />
           <Route path="games/counting-fun" element={<CountingFun />} />
           <Route path="games/water-cycle" element={<WaterCycle />} />
+          <Route path="games/letter-formation" element={<LetterFormation />} />
+          <Route path="games/word-fruits" element={<WordFruits />} />
+          <Route path="games/calming-breath" element={<CalmingBreath />} />
           <Route path="lessons" element={<VideoLessons />} />
           <Route path="lessons/:id" element={<VideoPlayer />} />
           <Route path="leaderboard" element={<Leaderboard />} />

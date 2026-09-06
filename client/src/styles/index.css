@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* ============================================
    DyslexiaLearn Design System
    A gorgeous, accessible, dyslexia-friendly CSS
