@@ -42,6 +42,26 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  const register = useCallback(async (payload) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await apiPost('/auth/register', payload);
+      const { token: newToken, user: newUser } = data;
+      localStorage.setItem('token', newToken);
+      localStorage.setItem('user', JSON.stringify(newUser));
+      setToken(newToken);
+      setUser(newUser);
+      return newUser;
+    } catch (err) {
+      const message = err.message || 'Registration failed. Please try again.';
+      setError(message);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
@@ -61,6 +81,7 @@ export function AuthProvider({ children }) {
     error,
     isAuthenticated,
     login,
+    register,
     logout,
     clearError,
   };

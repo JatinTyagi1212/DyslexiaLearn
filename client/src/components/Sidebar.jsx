@@ -3,17 +3,19 @@ import { useAuth } from '../context/AuthContext.jsx';
 import './Sidebar.css';
 
 const STUDENT_LINKS = [
-  { to: '/student/dashboard', icon: '🏠', label: 'Dashboard' },
-  { to: '/student/games', icon: '🎮', label: 'Games' },
-  { to: '/student/lessons', icon: '📺', label: 'Lessons' },
-  { to: '/student/leaderboard', icon: '🏆', label: 'Leaderboard' },
-  { to: '/student/live', icon: '🎥', label: 'Live Class' },
+  { to: '/student/dashboard',  icon: '🏠', label: 'Dashboard'        },
+  { to: '/student/games',      icon: '🎮', label: 'General Games'    },
+  { to: '/student/class',      icon: '🏫', label: 'Class'            },
+  { to: '/student/lessons',    icon: '📽️', label: 'Recorded Lectures' },
+  { to: '/student/live',       icon: '🎥', label: 'Live Class'       },
+  { to: '/student/leaderboard',icon: '🏆', label: 'Leaderboard'      },
 ];
 
 const TEACHER_LINKS = [
   { to: '/teacher/dashboard', icon: '🏠', label: 'Dashboard' },
-  { to: '/teacher/students', icon: '👨‍🎓', label: 'Students' },
-  { to: '/teacher/schedule', icon: '📅', label: 'Schedule' },
+  { to: '/teacher/educator',  icon: '📊', label: 'Educator Portal' },
+  { to: '/teacher/students',  icon: '👨‍🎓', label: 'Students' },
+  { to: '/teacher/schedule',  icon: '📅', label: 'Schedule' },
 ];
 
 const PARENT_LINKS = [

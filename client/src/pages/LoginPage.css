@@ -286,6 +286,93 @@
   font-size: var(--font-size-sm) !important;
 }
 
+/* ── Auth mode tabs (Login / Register switcher) ── */
+.auth-mode-tabs {
+  display: flex;
+  background: var(--bg-secondary, #f0f0f8);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+  gap: 4px;
+}
+.auth-mode-tab {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.auth-mode-tab.active {
+  background: white;
+  color: var(--accent-purple, #6c5ce7);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ── Registration step indicator ── */
+.reg-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.reg-step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ddd;
+  transition: background 0.3s;
+}
+.reg-step-dot.active {
+  background: var(--accent-purple, #6c5ce7);
+}
+.reg-step-label {
+  margin-left: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ── Checkbox chips ── */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.checkbox-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 2px solid #ddd;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.checkbox-chip input[type="checkbox"] {
+  display: none;
+}
+.checkbox-chip.selected {
+  border-color: var(--accent-purple, #6c5ce7);
+  background: rgba(108, 92, 231, 0.08);
+  color: var(--accent-purple, #6c5ce7);
+}
+
+/* ── Multi-step nav buttons ── */
+.reg-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
 /* Mobile */
 @media (max-width: 480px) {
   .login-card {
@@ -299,4 +386,9 @@
   .demo-grid {
     grid-template-columns: 1fr;
   }
+
+  .reg-nav {
+    flex-direction: column;
+  }
 }
+

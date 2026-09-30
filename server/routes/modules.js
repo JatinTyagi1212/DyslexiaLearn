@@ -1,64 +1,38 @@
 import { Router } from 'express';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const modulesFile = path.join(__dirname, '..', 'data', 'modules.json');
+import Module      from '../models/Module.js';
 
 const router = Router();
 
-function readModules() {
-  const raw = fs.readFileSync(modulesFile, 'utf-8');
-  return JSON.parse(raw);
-}
-
-// GET /api/modules — List modules with optional filters: class, subject, type
-router.get('/', (req, res) => {
+// GET /api/modules?class=1&subject=Reading&type=game
+router.get('/', async (req, res) => {
   try {
-    let modules = readModules();
-
     const { class: classFilter, subject, type } = req.query;
+    const filter = {};
 
     if (classFilter) {
       const classNum = parseInt(classFilter, 10);
-      if (!isNaN(classNum)) {
-        modules = modules.filter((m) => m.class === classNum);
-      }
+      if (!isNaN(classNum)) filter.class = classNum;
     }
+    if (subject) filter.subject = { $regex: new RegExp(`^${subject}$`, 'i') };
+    if (type)    filter.type    = { $regex: new RegExp(`^${type}$`,    'i') };
 
-    if (subject) {
-      modules = modules.filter(
-        (m) => m.subject.toLowerCase() === subject.toLowerCase()
-      );
-    }
-
-    if (type) {
-      modules = modules.filter(
-        (m) => m.type.toLowerCase() === type.toLowerCase()
-      );
-    }
-
-    res.json(modules);
-  } catch (error) {
-    console.error('Get modules error:', error);
+    const modules = await Module.find(filter);
+    // Return with `id` field for frontend compatibility
+    res.json(modules.map(m => ({ ...m.toObject(), id: m.mid })));
+  } catch (err) {
+    console.error('Get modules error:', err);
     res.status(500).json({ error: 'Internal server error while fetching modules.' });
   }
 });
 
-// GET /api/modules/:id — Get single module by ID
-router.get('/:id', (req, res) => {
+// GET /api/modules/:id — by mid (string ID)
+router.get('/:id', async (req, res) => {
   try {
-    const modules = readModules();
-    const mod = modules.find((m) => m.id === req.params.id);
-
-    if (!mod) {
-      return res.status(404).json({ error: 'Module not found.' });
-    }
-
-    res.json(mod);
-  } catch (error) {
-    console.error('Get module error:', error);
+    const mod = await Module.findOne({ mid: req.params.id });
+    if (!mod) return res.status(404).json({ error: 'Module not found.' });
+    res.json({ ...mod.toObject(), id: mod.mid });
+  } catch (err) {
+    console.error('Get module error:', err);
     res.status(500).json({ error: 'Internal server error while fetching module.' });
   }
 });

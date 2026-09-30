@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DysPLAY — SIH 2026 Presentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a0a1a;
+    color: white;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  /* ── Slide Container ── */
+  .slide-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 80px;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+  }
+
+  .slide.exit {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* ── Backgrounds ── */
+  .bg-gradient-1 { background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #2d1b69 100%); }
+  .bg-gradient-2 { background: linear-gradient(135deg, #1a0a2e 0%, #0d2d5e 50%, #0e4a7a 100%); }
+  .bg-gradient-3 { background: linear-gradient(135deg, #0a2e1a 0%, #0d5e2d 50%, #1a7a4e 100%); }
+  .bg-gradient-4 { background: linear-gradient(135deg, #2e1a0a 0%, #5e3d0d 50%, #7a5a1e 100%); }
+  .bg-gradient-5 { background: linear-gradient(135deg, #0a1628 0%, #0d2d5e 50%, #1a6b8a 100%); }
+  .bg-gradient-6 { background: linear-gradient(180deg, #FFE66D 0%, #4ECDC4 100%); }
+  .bg-dark       { background: linear-gradient(135deg, #0a0a1a 0%, #111133 100%); }
+
+  /* ── Animated background particles ── */
+  .particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* ── Text Styles ── */
+  .slide-number {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.3);
+    font-weight: 600;
+  }
+
+  .mega-title {
+    font-size: 4.5rem;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #FFE66D, #4ECDC4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInUp 0.8s ease-out both;
+  }
+
+  .big-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease-out both;
+  }
+
+  .subtitle {
+    font-size: 1.3rem;
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+    max-width: 750px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+  }
+
+  .tagline {
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    color: #FFE66D;
+    font-style: italic;
+    margin-top: 12px;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+  }
+
+  .emoji-big { font-size: 5rem; margin-bottom: 20px; animation: fadeInUp 0.6s ease-out both; }
+
+  /* ── Stat cards ── */
+  .stats-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 24px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    padding: 24px 32px;
+    text-align: center;
+    min-width: 180px;
+    backdrop-filter: blur(12px);
+    animation: fadeInUp 0.7s ease-out both;
+  }
+  .stat-card:nth-child(1) { animation-delay: 0.3s; }
+  .stat-card:nth-child(2) { animation-delay: 0.5s; }
+  .stat-card:nth-child(3) { animation-delay: 0.7s; }
+  .stat-card:nth-child(4) { animation-delay: 0.9s; }
+  .stat-number {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #FFE66D;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* ── Feature cards ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 1000px;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 22px 20px;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out both;
+  }
+  .feature-card:nth-child(1) { animation-delay: 0.2s; }
+  .feature-card:nth-child(2) { animation-delay: 0.3s; }
+  .feature-card:nth-child(3) { animation-delay: 0.4s; }
+  .feature-card:nth-child(4) { animation-delay: 0.5s; }
+  .feature-card:nth-child(5) { animation-delay: 0.6s; }
+  .feature-card:nth-child(6) { animation-delay: 0.7s; }
+  .feature-icon { font-size: 2.4rem; display: block; margin-bottom: 10px; }
+  .feature-title { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+  .feature-desc { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* ── Game cards ── */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 900px;
+    width: 100%;
+    margin-top: 16px;
+  }
+  .game-card {
+    border-radius: 14px;
+    padding: 18px 12px;
+    text-align: center;
+    border: 2px solid rgba(255,255,255,0.15);
+    animation: fadeInUp 0.5s ease-out both;
+  }
+  .game-card .g-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+  .game-card .g-name { font-size: 0.78rem; font-weight: 700; color: white; }
+
+  /* ── Tech stack table ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 800px;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .tech-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+    animation: fadeInUp 0.5s ease-out both;
+  }
+  .tech-item .t-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+  .tech-item .t-name { font-size: 0.85rem; font-weight: 700; }
+  .tech-item .t-desc { font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* ── AI Pipeline ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pipe-node {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+    animation: fadeInUp 0.5s ease-out both;
+  }
+  .pipe-node .p-icon { font-size: 1.6rem; display: block; margin-bottom: 4px; }
+  .pipe-node .p-label { font-size: 0.78rem; font-weight: 700; }
+  .pipe-arrow { font-size: 1.3rem; color: #FFE66D; font-weight: 900; animation: fadeInUp 0.5s ease-out both; }
+
+  /* ── Accessibility list ── */
+  .access-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 700px;
+    width: 100%;
+    margin-top: 16px;
+  }
+  .access-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 14px 20px;
+    animation: fadeInUp 0.5s ease-out both;
+  }
+  .access-item .a-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .access-item .a-text { font-size: 0.92rem; font-weight: 600; }
+  .access-item .a-desc { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+
+  /* ── Impact metrics ── */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 800px;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .impact-card {
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out both;
+  }
+  .impact-card .i-num { font-size: 2rem; font-weight: 900; color: #4ECDC4; display: block; }
+  .impact-card .i-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+  /* ── Educator sections ── */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 850px;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .edu-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 22px 20px;
+    animation: fadeInUp 0.6s ease-out both;
+  }
+  .edu-card .e-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+  .edu-card .e-title { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+  .edu-card .e-desc { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* ── Quote block ── */
+  .quote-block {
+    max-width: 700px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    font-style: italic;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+  }
+  .quote-block .highlight {
+    color: #FFE66D;
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  /* ── Progress bar ── */
+  .progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #FFE66D, #4ECDC4);
+    transition: width 0.6s ease;
+    z-index: 100;
+  }
+
+  /* ── Nav controls ── */
+  .nav-controls {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+  }
+  .nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); }
+
+  .auto-badge {
+    position: fixed;
+    bottom: 24px;
+    left: 30px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .auto-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ECDC4;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  /* ── SIH badge ── */
+  .sih-badge {
+    position: absolute;
+    top: 24px;
+    left: 32px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-16px); }
+  }
+  .float { animation: float 3s ease-in-out infinite; }
+
+  /* ── Closing slide special ── */
+  .closing-heart {
+    font-size: 6rem;
+    animation: float 2s ease-in-out infinite;
+    margin-bottom: 20px;
+  }
+
+  /* ── Left-aligned content ── */
+  .left-content {
+    align-items: flex-start;
+    text-align: left;
+    padding: 60px 100px;
+  }
+  .left-content .big-title { text-align: left; }
+  .left-content .subtitle { text-align: left; }
+
+  .bullet-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+  }
+  .bullet-list li {
+    font-size: 1.05rem;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: fadeInUp 0.5s ease-out both;
+    color: rgba(255,255,255,0.85);
+  }
+  .bullet-list li:nth-child(1) { animation-delay: 0.3s; }
+  .bullet-list li:nth-child(2) { animation-delay: 0.45s; }
+  .bullet-list li:nth-child(3) { animation-delay: 0.6s; }
+  .bullet-list li:nth-child(4) { animation-delay: 0.75s; }
+  .bullet-list li:nth-child(5) { animation-delay: 0.9s; }
+  .bullet-list .b-icon { font-size: 1.4rem; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="nav-controls">
+  <button class="nav-btn" onclick="prevSlide()">←</button>
+  <button class="nav-btn" onclick="toggleAuto()" id="autoBtn">⏸</button>
+  <button class="nav-btn" onclick="nextSlide()">→</button>
+</div>
+
+<div class="auto-badge">
+  <span class="auto-dot" id="autoDot"></span>
+  <span id="autoLabel">Auto-advancing · Press Space or → to skip</span>
+</div>
+
+<div class="slide-container" id="slideContainer">
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 1: OPENING HOOK -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-gradient-1" data-duration="10000">
+    <div class="particles" id="p1"></div>
+    <span class="sih-badge">🏛️ SMART INDIA HACKATHON 2026</span>
+    <span class="slide-number">01</span>
+    <div class="quote-block">
+      "Imagine opening a book… and every letter <span class="highlight">dances away</span> from you.<br><br>
+      The word <span class="highlight">'dog'</span> looks like <span class="highlight">'bog'</span>.<br>
+      The letter <span class="highlight">'b'</span> keeps turning into <span class="highlight">'d'</span>.<br><br>
+      You try harder, but the page <span class="highlight">fights back</span>."
+    </div>
+  </div>
+
+  <!-- SLIDE 2: THE PROBLEM — STATS -->
+  <div class="slide bg-gradient-1" data-duration="10000">
+    <div class="particles" id="p2"></div>
+    <span class="sih-badge">🏛️ SMART INDIA HACKATHON 2026</span>
+    <span class="slide-number">02</span>
+    <div class="big-title">The Problem Is Massive</div>
+    <div class="subtitle">This is reality for millions of children with <strong style="color:#FFE66D">dyslexia</strong> — a learning difference that affects how the brain processes written language.</div>
+    <div class="stats-row">
+      <div class="stat-card"><span class="stat-number">35M+</span><span class="stat-label">Children affected in India</span></div>
+      <div class="stat-card"><span class="stat-number">&lt;5%</span><span class="stat-label">Get early diagnosis</span></div>
+      <div class="stat-card"><span class="stat-number">40%</span><span class="stat-label">School dropouts linked</span></div>
+      <div class="stat-card"><span class="stat-number">15-20%</span><span class="stat-label">Global population affected</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: NOT A DISABILITY -->
+  <div class="slide bg-dark" data-duration="8000">
+    <div class="particles" id="p3"></div>
+    <span class="slide-number">03</span>
+    <div class="emoji-big">🧠</div>
+    <div class="big-title">Dyslexia Is NOT a Lack of Intelligence</div>
+    <div class="subtitle">
+      Albert Einstein, Steve Jobs, Agatha Christie — all dyslexic.<br>
+      These children are <strong style="color:#4ECDC4">brilliant, creative thinkers</strong> — but our traditional education system was never designed for them.
+    </div>
+    <div class="tagline">They don't need fixing. The system does.</div>
+  </div>
+
+  <!-- SLIDE 4: INTRODUCING DysPLAY -->
+  <div class="slide bg-gradient-6" data-duration="10000">
+    <span class="slide-number" style="color:rgba(0,0,0,0.25)">04</span>
+    <div class="mega-title" style="background:linear-gradient(135deg,#1a1a2e,#2d1b69);-webkit-background-clip:text;">DysPLAY</div>
+    <div class="subtitle" style="color:rgba(0,0,0,0.7)">
+      <strong>Dys</strong>lexia <strong>P</strong>latform for <strong>L</strong>earning <strong>A</strong>nd <strong>Y</strong>ou
+    </div>
+    <div class="tagline" style="color:#1a1a2e; font-size: 1.8rem;">
+      "Where Every Letter Finds Its Place."
+    </div>
+    <div style="margin-top: 28px; animation: fadeInUp 0.8s ease-out 0.6s both;">
+      <p style="font-size: 1rem; color: rgba(0,0,0,0.6); font-weight: 600;">
+        An AI-Powered, Gamified Learning Platform for Dyslexic Students
+      </p>
+      <p style="font-size: 0.85rem; color: rgba(0,0,0,0.45); margin-top: 8px; font-weight: 500;">
+        Built with ❤️ for Smart India Hackathon 2026
+      </p>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: WHAT IS DysPLAY -->
+  <div class="slide bg-gradient-2" data-duration="10000">
+    <div class="particles" id="p5"></div>
+    <span class="slide-number">05</span>
+    <div class="big-title">What is DysPLAY?</div>
+    <div class="subtitle">A full-stack MERN platform that transforms how dyslexic children learn — <strong style="color:#FFE66D">through play, not pressure</strong>.</div>
+    <div class="features-grid">
+      <div class="feature-card"><span class="feature-icon">🎮</span><div class="feature-title">28+ Games</div><div class="feature-desc">12 general + 16 class-specific games targeting phonics, spelling, reading, math</div></div>
+      <div class="feature-card"><span class="feature-icon">🤖</span><div class="feature-title">AI Telemetry</div><div class="feature-desc">Real-time error tracking with automatic intervention alerts for teachers</div></div>
+      <div class="feature-card"><span class="feature-icon">👨‍🏫</span><div class="feature-title">3 Portals</div><div class="feature-desc">Student, Educator & Parent — each with role-specific dashboards</div></div>
+      <div class="feature-card"><span class="feature-icon">♿</span><div class="feature-title">Fully Accessible</div><div class="feature-desc">OpenDyslexic font, TTS, sensory controls, WCAG 2.1 AA compliant</div></div>
+      <div class="feature-card"><span class="feature-icon">📽️</span><div class="feature-title">Video Library</div><div class="feature-desc">Curated YouTube lectures organised by class & subject</div></div>
+      <div class="feature-card"><span class="feature-icon">🏢</span><div class="feature-title">NGO Hub</div><div class="feature-desc">Connect families with specialised dyslexia organisations across India</div></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: PERSONALISED REGISTRATION -->
+  <div class="slide bg-gradient-1 left-content" data-duration="9000">
+    <span class="slide-number">06</span>
+    <div class="big-title">🔐 Personalised From Day One</div>
+    <div class="subtitle">3-step registration captures everything we need to personalise the experience.</div>
+    <ul class="bullet-list">
+      <li><span class="b-icon">👤</span> <strong>Step 1 — Personal:</strong>&nbsp; Name, email, password, avatar selection</li>
+      <li><span class="b-icon">📚</span> <strong>Step 2 — Academic:</strong>&nbsp; Class (1–4), favourite subjects, learning style, difficulty flags</li>
+      <li><span class="b-icon">📍</span> <strong>Step 3 — Location:</strong>&nbsp; State, school name — for regional content alignment</li>
+      <li><span class="b-icon">🧠</span> <strong>Result:</strong>&nbsp; A Class 1 student sees completely different games than a Class 4 student</li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 7: GENERAL GAMES -->
+  <div class="slide bg-gradient-5" data-duration="10000">
+    <div class="particles" id="p7"></div>
+    <span class="slide-number">07</span>
+    <div class="big-title">🌍 General Games — For Everyone</div>
+    <div class="subtitle">12 carefully designed games available to all students, regardless of class level.</div>
+    <div class="games-grid">
+      <div class="game-card" style="background:linear-gradient(180deg,#0a1628,#1a6b8a);animation-delay:0.2s"><span class="g-icon">🫧</span><span class="g-name">Bubble Pop</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#c87028,#a85020);animation-delay:0.25s"><span class="g-icon">💜</span><span class="g-name">Calming Breath</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#a8d0e6,#ff758c);animation-delay:0.3s"><span class="g-icon">🍎</span><span class="g-name">Word Fruits</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#111,#1a3c34);animation-delay:0.35s"><span class="g-icon">✍️</span><span class="g-name">Letter Formation</span></div>
+      <div class="game-card" style="background:linear-gradient(180deg,#0a1628,#2d6a9f);animation-delay:0.4s"><span class="g-icon">🌊</span><span class="g-name">Deep Sea Spelling</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#4ECDC4,#44bd9e);animation-delay:0.45s"><span class="g-icon">👁️</span><span class="g-name">Word Tracker</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#FFE66D,#FDCB6E);animation-delay:0.5s"><span class="g-icon">🔢</span><span class="g-name">Counting Fun</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#FF6B6B,#ee5a24);animation-delay:0.55s"><span class="g-icon">🔤</span><span class="g-name">Phonics Blender</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#A29BFE,#6c5ce7);animation-delay:0.6s"><span class="g-icon">🧩</span><span class="g-name">Spelling Memory</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#FDCB6E,#e17055);animation-delay:0.65s"><span class="g-icon">📖</span><span class="g-name">Reading Fluency</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#00f2fe,#4facfe);animation-delay:0.7s"><span class="g-icon">💧</span><span class="g-name">Water Cycle</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#2d3436,#636e72);animation-delay:0.75s"><span class="g-icon">📽️</span><span class="g-name">Recorded Lectures</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: BUBBLE POP DEEP DIVE -->
+  <div class="slide bg-gradient-5" data-duration="12000">
+    <div class="particles" id="p8"></div>
+    <span class="slide-number">08</span>
+    <div class="big-title">🫧 Phoneme Bubble Pop — Deep Dive</div>
+    <div class="subtitle">Our flagship game targeting the core dyslexia challenge: <strong style="color:#FFE66D">letter confusion (b/d/p/q)</strong></div>
+    <div class="features-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="feature-card"><span class="feature-icon">🎯</span><div class="feature-title">Targeted Practice</div><div class="feature-desc">Uses dyslexia-confusable distractors (B, D, P, Q) — exactly where students struggle most</div></div>
+      <div class="feature-card"><span class="feature-icon">🐌</span><div class="feature-title">Slow & Safe</div><div class="feature-desc">Bubbles float at 10-18 seconds per trip. No timer. No pressure. Processing-delay friendly</div></div>
+      <div class="feature-card"><span class="feature-icon">🔊</span><div class="feature-title">Multi-Sensory</div><div class="feature-desc">Text-to-Speech instructions, gentle pop/bloop sounds via Web Audio API. No harsh buzzers</div></div>
+      <div class="feature-card"><span class="feature-icon">📊</span><div class="feature-title">Telemetry</div><div class="feature-desc">Every tap recorded — errors, time, patterns sent to MongoDB for AI analysis</div></div>
+      <div class="feature-card"><span class="feature-icon">🎉</span><div class="feature-title">Positive Only</div><div class="feature-desc">Celebration on success. Gentle feedback on mistakes. Never punishment</div></div>
+      <div class="feature-card"><span class="feature-icon">📈</span><div class="feature-title">6 Levels</div><div class="feature-desc">Progressive difficulty: B → D → P → S → M → R. Each level builds on the last</div></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: CLASS-SPECIFIC GAMES -->
+  <div class="slide bg-gradient-3" data-duration="10000">
+    <div class="particles" id="p9"></div>
+    <span class="slide-number">09</span>
+    <div class="big-title">🏫 Class-Specific Games</div>
+    <div class="subtitle">4 dedicated games per class, tailored to curriculum difficulty. Only visible to students in that class.</div>
+    <div class="games-grid" style="grid-template-columns: repeat(4, 1fr); gap: 12px;">
+      <div style="text-align:center; grid-column: span 4; margin-bottom: 4px;">
+        <span style="font-size:0.85rem; font-weight:800; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.1em;">CLASS 1</span>
+      </div>
+      <div class="game-card" style="background:linear-gradient(135deg,#f9ca24,#f0932b);animation-delay:0.2s"><span class="g-icon">🔡</span><span class="g-name">ABC Adventure</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#e84393,#d63031);animation-delay:0.3s"><span class="g-icon">🎵</span><span class="g-name">Rhyme Time</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#6c5ce7,#fd79a8);animation-delay:0.4s"><span class="g-icon">🔷</span><span class="g-name">Shape Sorter</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#00b894,#00cec9);animation-delay:0.5s"><span class="g-icon">🖼️</span><span class="g-name">Picture Words</span></div>
+      <div style="text-align:center; grid-column: span 4; margin: 8px 0 4px;">
+        <span style="font-size:0.85rem; font-weight:800; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.1em;">CLASS 2 · 3 · 4 — 4 games each, progressively harder</span>
+      </div>
+      <div class="game-card" style="background:linear-gradient(135deg,#0984e3,#74b9ff);animation-delay:0.55s"><span class="g-icon">🏗️</span><span class="g-name">Sentence Builder</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#e17055,#d63031);animation-delay:0.6s"><span class="g-icon">🔀</span><span class="g-name">Word Scramble</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#6c5ce7,#a29bfe);animation-delay:0.65s"><span class="g-icon">✨</span><span class="g-name">Multiplication</span></div>
+      <div class="game-card" style="background:linear-gradient(135deg,#0a1628,#6c5ce7);animation-delay:0.7s"><span class="g-icon">🚀</span><span class="g-name">Grammar Galaxy</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: AI TELEMETRY ENGINE -->
+  <div class="slide bg-dark" data-duration="12000">
+    <div class="particles" id="p10"></div>
+    <span class="slide-number">10</span>
+    <div class="big-title">🤖 AI Telemetry Engine</div>
+    <div class="subtitle">Every game session generates telemetry — the brain of DysPLAY's intelligence.</div>
+    <div class="pipeline">
+      <div class="pipe-node" style="animation-delay:0.3s"><span class="p-icon">🎮</span><span class="p-label">Game Session</span></div>
+      <span class="pipe-arrow" style="animation-delay:0.4s">→</span>
+      <div class="pipe-node" style="animation-delay:0.5s"><span class="p-icon">📡</span><span class="p-label">useTelemetry Hook</span></div>
+      <span class="pipe-arrow" style="animation-delay:0.6s">→</span>
+      <div class="pipe-node" style="animation-delay:0.7s"><span class="p-icon">⚡</span><span class="p-label">Express API</span></div>
+      <span class="pipe-arrow" style="animation-delay:0.8s">→</span>
+      <div class="pipe-node" style="animation-delay:0.9s"><span class="p-icon">🗄️</span><span class="p-label">MongoDB</span></div>
+      <span class="pipe-arrow" style="animation-delay:1.0s">→</span>
+      <div class="pipe-node" style="animation-delay:1.1s; border-color: #FFE66D;"><span class="p-icon">🧠</span><span class="p-label">AI Analysis</span></div>
+    </div>
+    <div style="margin-top: 28px; max-width: 700px; animation: fadeInUp 0.8s ease-out 1.3s both;">
+      <div style="background: rgba(255,200,50,0.1); border: 1px solid rgba(255,200,50,0.25); border-radius: 12px; padding: 18px 24px; text-align: left;">
+        <p style="font-size: 0.88rem; color: #FFE66D; font-weight: 700; margin-bottom: 6px;">⚡ AI TRIGGER RULE</p>
+        <p style="font-size: 0.82rem; color: rgba(255,255,255,0.7); font-family: monospace;">
+          if (errorPattern.length &gt; 3) → <strong style="color:#ef4444">aiInterventionRequired = true</strong>
+        </p>
+        <p style="font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 8px;">
+          Teacher sees: <span style="color:#ef4444; font-weight: 700;">⚠️ Needs Attention</span> — "Student struggled with phoneme B — 5 errors. Pattern: b/d confusion."
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: TECH STACK -->
+  <div class="slide bg-gradient-2" data-duration="10000">
+    <div class="particles" id="p11"></div>
+    <span class="slide-number">11</span>
+    <div class="big-title">⚙️ Technology Stack</div>
+    <div class="subtitle">Production-grade MERN architecture, deployment-ready.</div>
+    <div class="tech-grid">
+      <div class="tech-item" style="animation-delay:0.2s"><span class="t-icon">⚛️</span><div class="t-name">React 18 + Vite</div><div class="t-desc">Frontend</div></div>
+      <div class="tech-item" style="animation-delay:0.3s"><span class="t-icon">🟢</span><div class="t-name">Node.js + Express</div><div class="t-desc">Backend API</div></div>
+      <div class="tech-item" style="animation-delay:0.4s"><span class="t-icon">🍃</span><div class="t-name">MongoDB + Mongoose</div><div class="t-desc">Database</div></div>
+      <div class="tech-item" style="animation-delay:0.5s"><span class="t-icon">🔐</span><div class="t-name">JWT + bcrypt</div><div class="t-desc">Authentication</div></div>
+      <div class="tech-item" style="animation-delay:0.6s"><span class="t-icon">🎭</span><div class="t-name">Framer Motion</div><div class="t-desc">Animations</div></div>
+      <div class="tech-item" style="animation-delay:0.7s"><span class="t-icon">🎵</span><div class="t-name">Web Audio API</div><div class="t-desc">Sound Engine</div></div>
+      <div class="tech-item" style="animation-delay:0.8s"><span class="t-icon">🗣️</span><div class="t-name">Speech Synthesis</div><div class="t-desc">Text-to-Speech</div></div>
+      <div class="tech-item" style="animation-delay:0.9s"><span class="t-icon">🎨</span><div class="t-name">Tailwind CSS</div><div class="t-desc">Styling</div></div>
+      <div class="tech-item" style="animation-delay:1.0s"><span class="t-icon">🚀</span><div class="t-name">Vercel + Render</div><div class="t-desc">Deployment</div></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: ACCESSIBILITY -->
+  <div class="slide bg-gradient-1 left-content" data-duration="10000">
+    <span class="slide-number">12</span>
+    <div class="big-title">♿ Built for Accessibility</div>
+    <div class="subtitle">Every design choice follows neurodivergent accessibility research.</div>
+    <div class="access-list">
+      <div class="access-item" style="animation-delay:0.3s"><span class="a-icon">🔠</span><div><div class="a-text">OpenDyslexic Font</div><div class="a-desc">Weighted letterforms prevent letter flipping (b/d/p/q)</div></div></div>
+      <div class="access-item" style="animation-delay:0.4s"><span class="a-icon">🔊</span><div><div class="a-text">Text-to-Speech on Every Screen</div><div class="a-desc">TTS buttons read instructions aloud at 0.82x speed</div></div></div>
+      <div class="access-item" style="animation-delay:0.5s"><span class="a-icon">🎨</span><div><div class="a-text">High Contrast + Sensory Controls</div><div class="a-desc">Font size, animations, colours — all adjustable by the student</div></div></div>
+      <div class="access-item" style="animation-delay:0.6s"><span class="a-icon">🐌</span><div><div class="a-text">No Time Pressure</div><div class="a-desc">No countdown timers. Slow animations. Processing-delay friendly</div></div></div>
+      <div class="access-item" style="animation-delay:0.7s"><span class="a-icon">💚</span><div><div class="a-text">Positive Reinforcement Only</div><div class="a-desc">No buzzers, no red X marks. Gentle sounds + celebration on success</div></div></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: EDUCATOR DASHBOARD -->
+  <div class="slide bg-gradient-4" data-duration="10000">
+    <div class="particles" id="p13"></div>
+    <span class="slide-number">13</span>
+    <div class="big-title">👨‍🏫 Educator Dashboard</div>
+    <div class="subtitle">Teachers don't have to manually track 30 students. The AI does it for them.</div>
+    <div class="edu-grid">
+      <div class="edu-card" style="animation-delay:0.3s"><span class="e-icon">📊</span><div class="e-title">Student Analytics</div><div class="e-desc">Full data table with class, reading level, games played, streak, points. Red ⚠️ AI alert badges for students needing attention.</div></div>
+      <div class="edu-card" style="animation-delay:0.4s"><span class="e-icon">🎥</span><div class="e-title">Live Classes</div><div class="e-desc">Generate secure meeting links, schedule upcoming sessions. One-click join for students.</div></div>
+      <div class="edu-card" style="animation-delay:0.5s"><span class="e-icon">🎮</span><div class="e-title">Game Assignments</div><div class="e-desc">Assign specific games to specific classes. Toggle ON/OFF per game. Save and deploy instantly.</div></div>
+      <div class="edu-card" style="animation-delay:0.6s"><span class="e-icon">🏢</span><div class="e-title">NGO Resource Hub</div><div class="e-desc">Directory of Indian organisations — Dyslexia Foundation India, NIMHANS, Madras Dyslexia Association. Copy email, visit website.</div></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: IMPACT & SCALE -->
+  <div class="slide bg-gradient-2" data-duration="10000">
+    <div class="particles" id="p14"></div>
+    <span class="slide-number">14</span>
+    <div class="big-title">📈 Impact & Scalability</div>
+    <div class="subtitle">Browser-based. No download. Any device. Ready for national scale.</div>
+    <div class="impact-grid">
+      <div class="impact-card" style="animation-delay:0.3s"><span class="i-num">28+</span><span class="i-label">Learning Games</span></div>
+      <div class="impact-card" style="animation-delay:0.4s"><span class="i-num">16+</span><span class="i-label">Video Lessons</span></div>
+      <div class="impact-card" style="animation-delay:0.5s"><span class="i-num">3</span><span class="i-label">User Portals</span></div>
+      <div class="impact-card" style="animation-delay:0.6s"><span class="i-num">Real-time</span><span class="i-label">AI Telemetry</span></div>
+      <div class="impact-card" style="animation-delay:0.7s"><span class="i-num">WCAG</span><span class="i-label">2.1 AA Compliant</span></div>
+      <div class="impact-card" style="animation-delay:0.8s"><span class="i-num">Free</span><span class="i-label">Open Source</span></div>
+    </div>
+    <div style="margin-top: 24px; max-width: 600px; text-align: center; animation: fadeInUp 0.8s ease-out 1.0s both;">
+      <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.7;">
+        🏫 Government schools · 🏢 NGO learning centres · 📱 Home learning<br>
+        🌐 Multi-language ready (Hindi, Tamil, Telugu)
+      </p>
+    </div>
+  </div>
+
+  <!-- SLIDE 15: FUTURE ROADMAP -->
+  <div class="slide bg-dark left-content" data-duration="10000">
+    <span class="slide-number">15</span>
+    <div class="big-title">🔮 Future AI Roadmap</div>
+    <div class="subtitle">Where we're taking DysPLAY next.</div>
+    <ul class="bullet-list">
+      <li><span class="b-icon">🎚️</span> <strong>Adaptive Difficulty</strong> — Games auto-adjust based on telemetry patterns</li>
+      <li><span class="b-icon">🗺️</span> <strong>Personalised Learning Paths</strong> — AI-generated weekly plans from error trends</li>
+      <li><span class="b-icon">🎙️</span> <strong>Speech-to-Text Analysis</strong> — Analyse reading fluency through microphone</li>
+      <li><span class="b-icon">😊</span> <strong>Emotion Detection</strong> — Camera-based frustration detection triggers calming activities</li>
+      <li><span class="b-icon">🌐</span> <strong>Regional Languages</strong> — Hindi, Tamil, Telugu, Kannada support</li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 16: CLOSING -->
+  <div class="slide bg-gradient-1" data-duration="15000">
+    <div class="particles" id="p16"></div>
+    <span class="slide-number">16</span>
+    <div class="closing-heart">❤️</div>
+    <div class="big-title" style="font-size:2.2rem;">Dyslexia is not a disability.<br>It's a <span style="color:#FFE66D">different ability</span>.</div>
+    <div style="margin-top: 12px; animation: fadeInUp 0.8s ease-out 0.4s both;">
+      <p style="font-size: 1.1rem; color: rgba(255,255,255,0.65); line-height: 1.7;">
+        With DysPLAY, we're not fixing children — we're fixing the system.<br>
+        One game, one lesson, one <span style="color:#4ECDC4; font-weight:700;">"Amazing!"</span> celebration at a time.
+      </p>
+    </div>
+    <div style="margin-top: 40px; animation: fadeInUp 0.8s ease-out 0.8s both;">
+      <div class="mega-title" style="font-size: 3.5rem;">DysPLAY</div>
+      <div class="tagline" style="font-size: 1.4rem;">"Where Every Letter Finds Its Place."</div>
+      <p style="font-size: 0.9rem; color: rgba(255,255,255,0.35); margin-top: 16px; font-weight: 600;">
+        Thank You · Smart India Hackathon 2026
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── Particle generator ──
+  function spawnParticles(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    for (let i = 0; i < 15; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = 4 + Math.random() * 12;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (12 + Math.random() * 20) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      el.appendChild(p);
+    }
+  }
+  // Create particles for all containers
+  ['p1','p2','p3','p5','p7','p8','p9','p10','p11','p13','p14','p16'].forEach(spawnParticles);
+
+  // ── Slide engine ──
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+  let autoPlay = true;
+  let timer = null;
+
+  function showSlide(index) {
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'exit');
+      if (i < index) s.classList.add('exit');
+      if (i === index) s.classList.add('active');
+    });
+    current = index;
+    updateProgress();
+    scheduleNext();
+  }
+
+  function nextSlide() {
+    if (current < slides.length - 1) showSlide(current + 1);
+  }
+
+  function prevSlide() {
+    if (current > 0) showSlide(current - 1);
+  }
+
+  function scheduleNext() {
+    clearTimeout(timer);
+    if (!autoPlay) return;
+    const duration = parseInt(slides[current].dataset.duration) || 8000;
+    timer = setTimeout(() => {
+      if (current < slides.length - 1) nextSlide();
+    }, duration);
+  }
+
+  function toggleAuto() {
+    autoPlay = !autoPlay;
+    document.getElementById('autoBtn').textContent = autoPlay ? '⏸' : '▶';
+    document.getElementById('autoDot').style.background = autoPlay ? '#4ECDC4' : '#ef4444';
+    document.getElementById('autoLabel').textContent = autoPlay
+      ? 'Auto-advancing · Press Space or → to skip'
+      : 'Paused · Press Space or → to advance manually';
+    if (autoPlay) scheduleNext();
+    else clearTimeout(timer);
+  }
+
+  function updateProgress() {
+    const pct = ((current + 1) / slides.length) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'p') toggleAuto();
+  });
+
+  // Start
+  showSlide(0);
+</script>
+</body>
+</html>
